@@ -3,7 +3,7 @@
   environment = {
     sessionVariables = {
       # Specify the VA-API driver
-      LIBVA_DRIVER_NAME = "nouveau";
+      LIBVA_DRIVER_NAME = "radeonsi";
 
       # Specify the VDPAU driver
       VDPAU_DRIVER = "va_gl";
@@ -11,6 +11,13 @@
   };
 
   hardware = {
+    amdgpu = {
+      initrd = {
+        # Load the AMD graphics driver early
+        enable = true;
+      };
+    };
+
     cpu = {
       amd = {
         # Enable updates of the microcode for AMD CPUs
