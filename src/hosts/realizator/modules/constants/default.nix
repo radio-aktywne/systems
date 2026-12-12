@@ -54,6 +54,14 @@
 
       storage = {
         disks = {
+          data = {
+            device = lib.mkOption {
+              default = "/dev/disk/by-uuid/2d9178fb-3261-44de-b888-72f4c15924a7";
+              description = "Device path of the data partition";
+              type = lib.types.str;
+            };
+          };
+
           main = {
             device = lib.mkOption {
               default = "/dev/disk/by-id/wwn-0x502b2a201d1c1b1a";
