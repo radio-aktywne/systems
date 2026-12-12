@@ -109,6 +109,42 @@
       # Contains data needed for booting
       neededForBoot = true;
     };
+
+    "/mnt/data" = {
+      device = config.constants.storage.disks.data.device;
+
+      fsType = "ext4";
+
+      # Don't fail the boot if the disk is missing (like in a VM)
+      options = ["nofail"];
+    };
+
+    "/home/realizator/Dokumenty" = {
+      device = "/mnt/data/home/realizator/Dokumenty";
+
+      # Keep the user's documents on the data disk
+      fsType = "none";
+
+      options = ["bind" "nofail"];
+    };
+
+    "/home/realizator/Muzyka" = {
+      device = "/mnt/data/home/realizator/Muzyka";
+
+      # Keep the user's music on the data disk
+      fsType = "none";
+
+      options = ["bind" "nofail"];
+    };
+
+    "/home/realizator/Pobrane" = {
+      device = "/mnt/data/home/realizator/Pobrane";
+
+      # Keep the user's downloads on the data disk
+      fsType = "none";
+
+      options = ["bind" "nofail"];
+    };
   };
 
   services = {
